@@ -1,100 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>18% Calculator</title>
 
-<style>
-body{
-    font-family: Arial, sans-serif;
-    background:#f5f5f5;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-}
+<link rel="stylesheet" href="style.css">
 
-.box{
-    background:#fff;
-    padding:30px;
-    width:350px;
-    border-radius:10px;
-    box-shadow:0 0 15px rgba(0,0,0,0.15);
-    text-align:center;
-}
-
-h2{
-    margin-bottom:20px;
-}
-
-input{
-    width:100%;
-    padding:12px;
-    font-size:18px;
-    border:1px solid #ccc;
-    border-radius:6px;
-    box-sizing:border-box;
-}
-
-button{
-    margin-top:15px;
-    width:100%;
-    padding:12px;
-    font-size:18px;
-    border:none;
-    border-radius:6px;
-    background:#007bff;
-    color:#fff;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#0056b3;
-}
-
-#result{
-    margin-top:20px;
-    font-size:22px;
-    font-weight:bold;
-}
-</style>
 </head>
 
 <body>
 
 <div class="box">
 
-<h2>18% Calculator</h2>
+<h2>Calculator</h2>
 
-<input type="number" id="amount" placeholder="Enter amount">
-
-<button onclick="calculate()">Calculate 18%</button>
+<input type="number" id="amount" placeholder="Enter amount" oninput="calculate()">
 
 <div id="result"></div>
 
+<hr style="margin: 20px 0;">
+
+<input type="number" id="number1" placeholder="Enter first number" oninput="autoSubtract()">
+
+<input type="number" id="number2" placeholder="Enter number to subtract" oninput="autoSubtract()">
+
+<button onclick="subtract()">Subtract</button>
+
+<div id="subtractResult"></div>
+
 </div>
 
-<script>
-
-function calculate(){
-
-let amount = Number(document.getElementById("amount").value);
-
-if(!amount){
-document.getElementById("result").innerHTML = "Please enter an amount";
-return;
-}
-
-let eighteenPercent = amount * 0.18;
-
-document.getElementById("result").innerHTML =
-`18% of ₹${amount} = ₹${eighteenPercent.toFixed(2)}`;
-
-}
-
-</script>
+<script src="script.js"></script>
 
 </body>
+
 </html>
